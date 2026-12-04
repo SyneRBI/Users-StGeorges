@@ -1,0 +1,21 @@
+# Author: Edoardo Pasca, STFC (2026)
+services:
+  sirf-mri-recon:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: ${TARGET:-exec}
+    container_name: stgeorges_mri_recon
+    user: "1000:1000" # Set the user to match the host user (replace with your UID:GID)
+    group_add: [users] 
+    image: sirf_for_xnat:${TAG:-latest}
+    ports:
+      - "8888:8888"
+    volumes:
+      - /home/ubuntu/devel:/home/jovyan/work
+      # - /mnt/share-private/materials:/mnt/materials
+      - /home/ubuntu/mri-data:/input
+      - /home/ubuntu/mr-recons:/output
+    # deploy: { resources: { reservations: { devices: [ {driver: nvidia, count: all, capabilities: [gpu] } ] } } }
+    stdin_open: true
+    tty: true
